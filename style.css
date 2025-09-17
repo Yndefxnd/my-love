@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --color-pink: #FF6B81;
+    --color-light-pink: #FFD6E0;
+    --color-cream: #FFF5F7;
+    --color-dark-purple: #5C2A57;
+    --color-white: #FFFFFF;
+    --color-gold: #FFC58F;
+    --color-red: #fa0f0f;
+    --color-secondary-text: #7A5C7F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, var(--color-cream), var(--color-light-pink));
+    font-family: 'Poppins', sans-serif;
+    font-size: calc(14px + 0.5vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1, h2, h3 {
+    color: var(--color-dark-purple);
+    text-align: center;
+}
+
+li {
+    list-style: none;
+}
+
+header {
+    width: 100%;
+    padding: calc(20px + 1vw) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-light-pink);
+}
+
+.header__content-title {
+    font-size: calc(28px + 2vw);
+    margin-bottom: 0.5em;
+}
+
+.header__content-author {
+    font-size: calc(14px + 0.5vw);
+    margin-bottom: 0.5em;
+}
+
+.header__content-love {
+    font-size: calc(22px + 1.5vw);
+}
+
+.custom-icon-header {
+    color: var(--color-red);
+    font-size: calc(20px + 1vw);
+    margin: 0 0.3em;
+}
+
+.days {
+    background-color: var(--color-light-pink);
+    border: 2px solid var(--color-pink);
+    border-radius: 12px;
+    padding: 0.5em 1em;
+    margin: 1em 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    max-width: 300px;
+}
+
+.days__title {
+    font-size: calc(18px + 1vw);
+    margin-bottom: 0.3em;
+}
+
+.days__counter {
+    font-size: calc(16px + 0.8vw);
+    color: var(--color-dark-purple);
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.custom-icon-days {
+    color: var(--color-pink);
+    font-size: calc(18px + 0.8vw);
+}
+
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    z-index: 1000;
+}
+
+.main__content__letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    background: linear-gradient(to bottom, #FFF5F7, #FFD6E0);
+    border: 2px solid #FF6B81;
+    box-shadow: 0 0 20px rgba(255, 107, 129, 0.7);
+    border-radius: 12px;
+    padding: 3vw;
+    color: #5C2A57;
+    font-family: 'Poppins', sans-serif;
+    max-width: 90%;
+    width: 400px;
+    opacity: 0;
+    visibility: hidden;
+    text-align: center;
+    z-index: 1001;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+
+.main__content__letter.show {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    visibility: visible;
+}
+
+.main__content__letter-text {
+    font-size: calc(14px + 0.5vw);
+    line-height: 1.6;
+    margin-bottom: 1.5em;
+}
+
+.fa-heart.custom-icon-main {
+    color: #FF6B81;
+    font-size: calc(20px + 1vw);
+    margin: 0.3em 0;
+    display: inline-block;
+}
+
+.main__content__letter-close {
+    background: linear-gradient(to right, #FF6B81, #FFC58F);
+    color: #fff;
+    border: none;
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: calc(14px + 0.5vw);
+    margin-top: 1em;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.main__content__letter-close:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .main__content__letter {
+        max-width: 95%;
+        padding: 4vw;
+    }
+
+    .main__content__letter-text {
+        font-size: calc(13px + 1vw);
+    }
+
+    .main__content__letter-close {
+        font-size: calc(13px + 1vw);
+        padding: 0.7em 1.2em;
+    }
+
+    .fa-heart.custom-icon-main {
+        font-size: calc(18px + 1vw);
+    }
+}
+
+@media (max-width: 480px) {
+    .main__content__letter {
+        width: 90%;
+        padding: 5vw;
+    }
+
+    .main__content__letter-text {
+        font-size: calc(12px + 1.2vw);
+    }
+
+    .main__content__letter-close {
+        font-size: calc(12px + 1vw);
+        padding: 0.6em 1em;
+    }
+
+    .fa-heart.custom-icon-main {
+        font-size: calc(16px + 1vw);
+    }
+}
+
+
+button {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    padding: calc(8px + 0.5vw) calc(16px + 1vw);
+    font-size: calc(14px + 0.5vw);
+    margin: 0.5em 0;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button.main__love-question-btn--yes,
+button.main__secrets-button--open,
+button.main__content__letter-button {
+    background-color: var(--color-pink);
+    color: var(--color-white);
+    width: 80%;
+    max-width: 250px;
+}
+
+button.main__love-question-btn--no,
+button.main__secrets-button--close {
+    background-color: var(--color-gold);
+    color: var(--color-dark-purple);
+    width: 80%;
+    max-width: 250px;
+}
+
+.main__love-question-text,
+.main__secrets-message {
+    display: none;
+}
+
+.main__dreams,
+.main__quotes,
+.main__secrets {
+    background-color: var(--color-light-pink);
+    border: 2px solid var(--color-pink);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    padding: calc(20px + 1vw);
+    margin-top: 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.main__dreams-list,
+.main__quotes-list,
+.main__secrets-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(15px + 0.5vw);
+    width: 100%;
+}
+
+.main__dreams-dream,
+.main__quotes-quote {
+    background-color: var(--color-gold);
+    height: auto;
+    min-height: calc(50px + 1vw);
+    padding: calc(8px + 0.5vw);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(14px + 0.5vw);
+    text-align: center;
+}
+
+.main__dreams-dream:hover,
+.main__quotes-quote:hover {
+    transform: scale(1.05);
+}
+
+.gallery {
+    width: 90%;
+    max-width: 400px;
+    height: 50vw;
+    max-height: 300px;
+    transform-style: preserve-3d;
+    animation: animate 30s linear infinite;
+    margin: 3em auto;
+    position: relative;
+
+}
+
+.gallery:hover {
+    animation-play-state: paused;
+}
+
+@keyframes animate {
+    0% {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(360deg);
+    }
+}
+
+.gallery span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(22vw);
+}
+
+.gallery span img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+@media (max-width: 1024px) {
+    .header__content-title {
+        font-size: calc(24px + 2vw);
+    }
+
+    .days {
+        width: 85%;
+    }
+
+    button {
+        font-size: calc(13px + 0.5vw);
+    }
+
+    .gallery {
+        height: 45vw;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: calc(20px + 2vw);
+    }
+
+    .days {
+        width: 90%;
+        padding: 0.5em;
+    }
+
+    .main__dreams, .main__quotes, .main__secrets {
+        width: 95%;
+        padding: 1em;
+    }
+
+    .main__dreams-dream, .main__quotes-quote {
+        font-size: calc(12px + 1vw);
+        padding: 0.5em;
+    }
+
+    button {
+        width: 90%;
+        font-size: calc(12px + 1vw);
+        padding: 0.5em;
+    }
+
+    .gallery {
+        width: 95%;
+        height: 50vw;
+    }
+
+    .gallery span {
+        transform: rotateY(calc(var(--i) * 45deg)) translateZ(20vw);
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: calc(16px + 3vw);
+    }
+
+    .days {
+        width: 95%;
+    }
+
+    .days__counter {
+        font-size: calc(12px + 2vw);
+    }
+
+    .main__dreams-dream, .main__quotes-quote {
+        font-size: calc(12px + 1.5vw);
+        padding: 0.5em;
+    }
+
+    button {
+        width: 95%;
+        font-size: calc(12px + 1.5vw);
+    }
+
+    .gallery {
+        width: 95%;
+        height: 55vw;
+    }
+
+    .gallery span {
+        transform: rotateY(calc(var(--i) * 45deg)) translateZ(18vw);
+    }
+}
+
+
